@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Віртуальні Виробництва | Virtual Productions | Wirtualne Produkcje</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-900 flex flex-col selection:bg-blue-600 selection:text-white">
+
+    <header class="bg-slate-900 text-white sticky top-0 z-50 shadow-lg backdrop-blur-md bg-slate-900/95">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('about')">
+                <div class="p-2 bg-blue-600 rounded-xl">
+                    <i data-lucide="factory" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <span id="nav-brand-title" class="text-lg font-bold tracking-tight block">Віртуальні Виробництва</span>
+                    <span id="nav-brand-sub" class="text-xs text-slate-400">KPI / КНТУ / Ініціатива</span>
+                </div>
+            </div>
+            
+            <nav class="flex space-x-1 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 hide-scrollbar" id="nav-tabs">
+                <button onclick="switchTab('about')" data-tab="about" class="nav-btn px-4 py-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors bg-blue-600 text-white">Проєкт</button>
+                <button onclick="switchTab('programs')" data-tab="programs" class="nav-btn px-4 py-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800">Програми</button>
+                <button onclick="switchTab('architecture')" data-tab="architecture" class="nav-btn px-4 py-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800">Архітектура 2.0</button>
+                <button onclick="switchTab('media')" data-tab="media" class="nav-btn px-4 py-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800">Медіа</button>
+                <button onclick="switchTab('proposal')" data-tab="proposal" class="nav-btn px-4 py-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800">Стратегія</button>
+            </nav>
+
+            <div class="flex items-center space-x-2 bg-slate-800 p-1.5 rounded-lg border border-slate-700">
+                <i data-lucide="globe" class="w-4 h-4 text-slate-300 ml-1"></i>
+                <button onclick="setLanguage('uk')" id="lang-uk" class="px-2.5 py-1 text-xs rounded font-bold bg-blue-600 text-white transition-all">UK</button>
+                <button onclick="setLanguage('en')" id="lang-en" class="px-2.5 py-1 text-xs rounded font-medium text-slate-300 hover:bg-slate-700 transition-all">EN</button>
+                <button onclick="setLanguage('pl')" id="lang-pl" class="px-2.5 py-1 text-xs rounded font-medium text-slate-300 hover:bg-slate-700 transition-all">PL</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 text-white py-16 px-4 text-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span id="hero-badge" class="inline-block px-3 py-1 bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded-full text-xs font-semibold mb-4 tracking-wider uppercase">Міждисциплінарна ініціатива</span>
+            <h1 id="hero-title" class="text-4xl md:text-6xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-cyan-300 to-teal-200">
+                Віртуальні Виробництва
+            </h1>
+            <h2 id="hero-subtitle" class="text-xl md:text-2xl text-slate-300 mb-6 font-light">
+                Міждисциплінарна інженерна ініціатива
+            </h2>
+            <p id="hero-desc" class="text-base md:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed font-normal">
+                Руйнуємо традиційні академічні бар'єри. Об'єднуємо технології, автоматизацію та ІТ навколо єдиної цифрової платформи для підготовки інженерів майбутнього.
+            </p>
+        </div>
+    </section>
+
+    <main class="max-w-6xl mx-auto px-4 py-12 flex-grow w-full">
+        
+        <!-- TAB: ABOUT -->
+        <div id="tab-about" class="tab-content space-y-12 animate-fadeIn">
+            <div class="text-center mb-12">
+                <h3 id="about-main-title" class="text-3xl font-bold text-slate-800">Подолання прогалини навичок</h3>
+                <div class="w-24 h-1 bg-blue-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center mb-6 border border-red-100">
+                        <i data-lucide="building-2" class="w-6 h-6 text-red-600"></i>
+                    </div>
+                    <h4 id="about-prob-title" class="text-xl font-bold mb-4 text-slate-800">Проблема: Академічна ізоляція</h4>
+                    <p id="about-prob-desc" class="text-slate-600 leading-relaxed">Сучасна інженерна освіта страждає від дисциплінарної ізоляції. Фахівці навчаються окремо, що контрастує з інтегрованим характером сучасної промисловості.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center mb-6 border border-green-100">
+                        <i data-lucide="network" class="w-6 h-6 text-green-600"></i>
+                    </div>
+                    <h4 id="about-sol-title" class="text-xl font-bold mb-4 text-slate-800">Рішення: Віртуальні виробництва</h4>
+                    <p id="about-sol-desc" class="text-slate-600 leading-relaxed">Спільна цифрова екосистема, що симулює реальні промислові середовища. Студенти різних напрямків змушені співпрацювати, ділитися досвідом та спільно створювати рішення.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: PROGRAMS -->
+        <div id="tab-programs" class="tab-content hidden space-y-12 animate-fadeIn">
+            <div class="text-center mb-12">
+                <h3 id="prog-main-title" class="text-3xl font-bold text-slate-800">Інтегровані магістерські програми</h3>
+                <p id="prog-main-desc" class="text-slate-500 mt-4 max-w-2xl mx-auto">Проєкт об'єднує студентів трьох ключових напрямків у єдиному робочому середовищі:</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col h-full hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-14 h-14 bg-amber-50 rounded-xl flex items-center justify-center mb-6 border border-amber-100">
+                        <i data-lucide="factory" class="w-7 h-7 text-amber-600"></i>
+                    </div>
+                    <h4 id="prog-p1-title" class="text-lg font-bold mb-3 text-slate-800">Хімічні технології та інженерія</h4>
+                    <p id="prog-p1-desc" class="text-slate-600 text-sm leading-relaxed">Оптимізація технологічних параметрів та розробка експлуатаційних моделей.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col h-full hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-6 border border-blue-100">
+                        <i data-lucide="cpu" class="w-7 h-7 text-blue-600"></i>
+                    </div>
+                    <h4 id="prog-p2-title" class="text-lg font-bold mb-3 text-slate-800">Автоматизація технологічних процесів</h4>
+                    <p id="prog-p2-desc" class="text-slate-600 text-sm leading-relaxed">Розробка алгоритмів управління та архітектури SCADA систем.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col h-full hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-14 h-14 bg-purple-50 rounded-xl flex items-center justify-center mb-6 border border-purple-100">
+                        <i data-lucide="code-2" class="w-7 h-7 text-purple-600"></i>
+                    </div>
+                    <h4 id="prog-p3-title" class="text-lg font-bold mb-3 text-slate-800">Розробка та безпека інформаційних систем</h4>
+                    <p id="prog-p3-desc" class="text-slate-600 text-sm leading-relaxed">Аналіз даних, машинне навчання, захист інформації на рівні підприємства.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: ARCHITECTURE 2.0 -->
+        <div id="tab-architecture" class="tab-content hidden space-y-8 animate-fadeIn">
+            <div class="text-center mb-12">
+                <h3 id="arch-main-title" class="text-3xl font-bold text-slate-800">Технологічна архітектура 2.0</h3>
+                <p id="arch-main-desc" class="text-slate-500 mt-4 max-w-2xl mx-auto">Стратегія переходу від швидкого прототипування до системного програмування реального обладнання з активним використанням ШІ.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto space-y-6">
+                <!-- AI Badge Banner -->
+                <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-6 rounded-2xl flex items-center gap-5 shadow-md">
+                    <div class="p-3.5 bg-white/10 rounded-xl shrink-0 border border-white/20">
+                        <i data-lucide="cpu" class="w-7 h-7 text-indigo-100"></i>
+                    </div>
+                    <p id="arch-ai-text" class="font-medium text-base md:text-lg">Інтеграція ШІ: Використання агентних систем для розробки ПЗ та оптимізації процесів.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 pt-4">
+                    <div class="relative bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <div class="absolute -top-3.5 -left-3.5 w-8 h-8 bg-slate-900 text-white rounded-full flex items-center justify-center font-bold text-xs shadow">1</div>
+                        <i data-lucide="layers" class="w-7 h-7 text-blue-600 mb-4"></i>
+                        <h4 id="arch-l1-title" class="font-bold text-slate-800 mb-2">Рівень 1: Flutter & Firebase</h4>
+                        <p id="arch-l1-desc" class="text-sm text-slate-600 leading-relaxed">Швидке створення прототипів SCADA систем, віртуальних пристроїв та користувацьких інтерфейсів за допомогою хмарних баз даних.</p>
+                    </div>
+
+                    <div class="relative bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <div class="absolute -top-3.5 -left-3.5 w-8 h-8 bg-slate-900 text-white rounded-full flex items-center justify-center font-bold text-xs shadow">2</div>
+                        <i data-lucide="layers" class="w-7 h-7 text-blue-600 mb-4"></i>
+                        <h4 id="arch-l2-title" class="font-bold text-slate-800 mb-2">Рівень 2: Rust Backend</h4>
+                        <p id="arch-l2-desc" class="text-sm text-slate-600 leading-relaxed">Перехід на Rust (фреймворки типу Actix Web) для забезпечення високої швидкості та надійності серверної частини.</p>
+                    </div>
+
+                    <div class="relative bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <div class="absolute -top-3.5 -left-3.5 w-8 h-8 bg-slate-900 text-white rounded-full flex items-center justify-center font-bold text-xs shadow">3</div>
+                        <i data-lucide="layers" class="w-7 h-7 text-blue-600 mb-4"></i>
+                        <h4 id="arch-l3-title" class="font-bold text-slate-800 mb-2">Рівень 3: Rust для пристроїв</h4>
+                        <p id="arch-l3-desc" class="text-sm text-slate-600 leading-relaxed">Системне програмування на Rust для безшовного переходу від віртуальних моделей до реального промислового обладнання.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: MEDIA -->
+        <div id="tab-media" class="tab-content hidden space-y-12 animate-fadeIn max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h3 id="media-main-title" class="text-3xl font-bold text-slate-800">Мультимедійні матеріали</h3>
+                <p id="media-main-desc" class="text-slate-500 mt-4 max-w-xl mx-auto">Ознайомтеся з відеопрезентацією та аудіо-подкастами (DeepDive), згенерованими ШІ (NotebookLM).</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Video Card -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center mb-6 border border-red-100">
+                            <i data-lucide="youtube" class="w-6 h-6 text-red-600"></i>
+                        </div>
+                        <h4 id="media-video-title" class="text-xl font-bold mb-3 text-slate-800">Відеопрезентація проєкту</h4>
+                        <p id="media-video-desc" class="text-slate-600 text-sm mb-6 leading-relaxed">Перегляньте детальну відеопрезентацію проєкту на YouTube (доступно 20+ мовами, англійська основна, є українська).</p>
+                    </div>
+                    <a href="https://youtu.be/09iB52SIp2Y" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-medium px-5 py-3 rounded-xl transition-colors shadow-sm">
+                        <i data-lucide="play-circle" class="w-5 h-5"></i>
+                        <span id="media-video-btn">Дивитися на YouTube</span>
+                    </a>
+                </div>
+
+                <!-- Audio Card -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center mb-6 border border-amber-100">
+                            <i data-lucide="headphones" class="w-6 h-6 text-amber-600"></i>
+                        </div>
+                        <h4 id="media-audio-title" class="text-xl font-bold mb-3 text-slate-800">DeepDive Подкасти (Аудіо)</h4>
+                        <p id="media-audio-desc" class="text-slate-600 text-sm mb-6 leading-relaxed">Прослухайте детальний аналіз проєкту різними мовами від ШІ-ведучих на спеціальній платформі.</p>
+                    </div>
+                    <a href="https://samply.app/p/PFxq6nncLiOwisa654mR?si=YgjID98XSiM0oTpToTjuLzvrWPA3" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-medium px-5 py-3 rounded-xl transition-colors shadow-sm">
+                        <i data-lucide="headphones" class="w-5 h-5"></i>
+                        <span id="media-audio-btn">Слухати на Samply</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: STRATEGIC PROPOSAL -->
+        <div id="tab-proposal" class="tab-content hidden space-y-12 animate-fadeIn max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h3 id="prop-main-title" class="text-3xl font-bold text-slate-800">Стратегічна пропозиція</h3>
+                <div class="w-24 h-1 bg-blue-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row items-center gap-6 mb-10 pb-8 border-b border-slate-100">
+                    <div class="p-4 bg-blue-50 rounded-2xl border border-blue-100 shrink-0">
+                        <i data-lucide="file-text" class="w-10 h-10 text-blue-600"></i>
+                    </div>
+                    <div class="text-center md:text-left">
+                        <h4 id="prop-subtitle" class="text-xl md:text-2xl font-bold text-slate-800 mb-2">Міждисциплінарна ініціатива «Віртуальні виробництва»</h4>
+                        <p id="prop-meta" class="text-sm text-slate-500">Доцент Концевой С.А. | Київський політехнічний інститут (КПІ)</p>
+                    </div>
+                </div>
+
+                <!-- Proposal Sections Container -->
+                <div id="proposal-sections-container" class="space-y-10">
+                    <!-- Populated dynamically via JavaScript based on language -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center border-t border-slate-800 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col items-center justify-center space-y-2">
+            <i data-lucide="graduation-cap" class="w-8 h-8 text-slate-500 mb-1"></i>
+            <p id="footer-author" class="font-medium text-slate-300">Автор ідеї: доцент Концевой С.А.</p>
+            <p id="footer-inst" class="text-sm text-slate-400">Київський політехнічний інститут (КПІ)</p>
+            <p class="text-xs mt-3 text-slate-600">© 2026 Virtual Productions Project. Open Source & Educational Initiative.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Proposal Texts data for 3 languages
+        const proposalData = {
+            uk: [
+                {
+                    heading: "1.0 Вступ: Усунення прогалини у навичках сучасного інженерного персоналу",
+                    paragraphs: [
+                        "Сучасна інженерна освіта стикається з кризою актуальності, що корениться у застарілій моделі дисциплінарної ізоляції. Фахівці в таких галузях, як хімічна інженерія, автоматизація та інформаційні технології, навчаються в академічних ізоляторах (silos), парадигма яких різко контрастує з глибоко колаборативним та інтегрованим характером сучасної промисловості. Ця освітня прогалина випускає фахівців із міцними теоретичними знаннями, але обмеженим практичним досвідом у крос-функціональній командній роботі, що перешкоджає їхній здатності до інновацій та вирішення складних, реальних проблем після вступу на роботу.",
+                        "Цей документ окреслює ініціативу «Віртуальні виробництва» (ВВ) та пов’язані з нею магістерські програми — комплексне, перспективне рішення, розроблене для подолання цієї критичної прогалини. Ініціатива побудована на єдиній програмній екосистемі, яка імітує реальні промислові середовища, спонукаючи студентів з різних інженерних галузей до співпраці, обміну досвідом та спільного створення рішень."
+                    ]
+                },
+                {
+                    heading: "2.0 Стратегічна необхідність міждисциплінарної освіти",
+                    paragraphs: [
+                        "Стратегічна цінність будь-якої академічної програми все частіше вимірюється її відповідністю реальній промисловій практиці. У сучасному складному ландшафті Індустрії 4.0 цінність інженера визначається не лише глибиною його знань в одній галузі, а й його здатністю ефективно працювати між дисциплінарними межами.",
+                        "Основна проблема традиційної освітньої моделі полягає в її «ізольованому» підході. Коли інженери-хіміки, фахівці з автоматизації та ІТ-розробники навчаються на окремих факультетах, навчальний план не в змозі моделювати важливі взаємодії та залежності реального виробничого середовища.",
+                        "На відміну від цього, запропонована ініціатива підтримує глибоко інтегрований, проєктний підхід. Проєкт «Віртуальні виробництва» слугує практичним механізмом, розробленим для руйнування цих академічних ізоляторів і виховання нового покоління інженерів."
+                    ]
+                },
+                {
+                    heading: "3.0 Проєкт «Віртуальні виробництва» (ВВ): Об’єднавча педагогічна платформа",
+                    paragraphs: [
+                        "Проєкт «Віртуальні виробництва» є наріжним каменем цієї ініціативи. Це центральна педагогічна екосистема, розроблена для сприяння практичній співпраці. Платформа імітує повне промислове виробниче середовище.",
+                        "Основна архітектура програмної платформи ВВ є модульною і складається з п'яти взаємопов'язаних блоків:",
+                        "- Моделювання параметрів промислових агрегатів: Двигун симуляції для моделювання фізичних і хімічних параметрів конкретного виробництва.",
+                        "- Моделювання системи контролю та архівування: Блок, що емулює SCADA системи, включно з контролем процесів і реєстрацією даних.",
+                        "- Аналіз даних та навчання моделей: Аналітичний двигун для застосування сучасних методів машинного навчання.",
+                        "- Користувацький інтерфейс (UI) для різних ролей: Налаштовуваний front-end для створення інтерактивних інформаційних панелей.",
+                        "- Взаємодія між блоками та безпека: Фундаментальний рівень, який керує безпечним обміном даними між усіма іншими модулями."
+                    ]
+                },
+                {
+                    heading: "4.0 Запропоновані магістерські програми: Три стовпи сучасного інженерного мистецтва",
+                    paragraphs: [
+                        "Проєкт «Віртуальні виробництва» слугує об'єднуючою основою для трьох нових магістерських програм:",
+                        "- Магістр наук з хімічної інженерії («Інформаційно-аналітичні системи хімічних виробництв»).",
+                        "- Магістр наук з автоматизації технологічних процесів.",
+                        "- Магістр наук з розробки та безпеки інформаційних систем.",
+                        "Тривалість програм становить від 1,5 до 2 років із гнучкою структурою вибіркових курсів."
+                    ]
+                },
+                {
+                    heading: "5.0 Профіль Нового Випускника: Готовий до Промисловості Інноватор",
+                    paragraphs: [
+                        "Унікальна цінність випускника полягає в поєднанні глибокої інженерної експертизи та затребуваних цифрових навичок. Кожен випускник набуває подвійної спеціалізації:",
+                        "- Аналіз даних: Практичний досвід використання сучасних методів машинного навчання, нейронних мереж і нечіткої логіки.",
+                        "- Full-Stack Web Development: Практичні навички веб-розробки (фронтенд для технологів, бекенд для фахівців з автоматизації)."
+                    ]
+                },
+                {
+                    heading: "6.0 Рамки реалізації: Сприяння співпраці та галузевому партнерству",
+                    paragraphs: [
+                        "План реалізації поєднує внутрішню академічну співпрацю із зовнішньою взаємодією:",
+                        "- Створення Спільної Міжфакультетської Лабораторії («Лабораторія віртуальних виробництв»).",
+                        "- Заснування спеціального наукового клубу для залучення студентів.",
+                        "Цільові галузеві партнери включають «КиївТеплоЕнерго» та «Рівнеазот» для валідації та створення готового до ринку програмного рішення."
+                    ]
+                },
+                {
+                    heading: "7.0 Забезпечення майбутньої стійкості: Роль штучного інтелекту",
+                    paragraphs: [
+                        "Сучасний ШІ та агентні системи значно прискорюють складну розробку програмного забезпечення. ШІ не є допоміжним інструментом — це фундаментальний компонент навчального плану.",
+                        "Система ВВ перетвориться на потужну платформу для докторантури (PhD), інтегруючи прикладне розв'язання проблем з фундаментальними дослідженнями."
+                    ]
+                },
+                {
+                    heading: "8.0 Висновок та Стратегічна Рекомендація",
+                    paragraphs: [
+                        "Ініціатива являє собою стратегічний стрибок вперед в інженерній освіті, усуваючи прогалину у навичках між академією та промисловістю.",
+                        "Стратегічна рекомендація: Необхідно надати офіційне схвалення на створення міжфакультетської «Лабораторії віртуальних виробництв» як першого кроку."
+                    ]
+                }
+            ],
+            en: [
+                {
+                    heading: "1.0 Introduction: Addressing the Modern Engineering Skills Gap",
+                    paragraphs: [
+                        "Modern engineering education faces a crisis of relevance rooted in an obsolete model of disciplinary isolation. Specialists in fields such as chemical engineering, automation, and IT are trained in academic silos, contrasting sharply with the collaborative nature of modern industry.",
+                        "This document outlines the «Virtual Productions» (VP) initiative and associated Master's programs—a forward-thinking solution built upon a unified software ecosystem that simulates real industrial environments."
+                    ]
+                },
+                {
+                    heading: "2.0 The Strategic Imperative for Interdisciplinary Education",
+                    paragraphs: [
+                        "In today's Industry 4.0 landscape, an engineer's worth is defined by their ability to operate across disciplinary boundaries. Traditional siloed education fails to model real production dependencies.",
+                        "The proposed initiative places a shared, complex project at the center of the curriculum to break down academic silos and foster industry-ready engineers."
+                    ]
+                },
+                {
+                    heading: "3.0 The «Virtual Productions» Project: A Unifying Pedagogical Platform",
+                    paragraphs: [
+                        "The VP platform simulates a complete industrial production environment. Its modular architecture consists of five interconnected blocks:",
+                        "- Industrial Unit Parameter Modeling: Simulation engine for physical/chemical parameters.",
+                        "- Control and Archiving System Modeling: SCADA system emulation.",
+                        "- Data Analysis and Model Training: Data science and machine learning engine.",
+                        "- User Interface (UI) for Diverse Roles: Customizable front-end dashboards.",
+                        "- Inter-Block Interaction and Security: Secure data exchange and access control layer."
+                    ]
+                },
+                {
+                    heading: "4.0 Proposed Master's Programs: Three Pillars of Modern Engineering",
+                    paragraphs: [
+                        "The VP project unifies three new Master's programs:",
+                        "- M.Sc. in Chemical Engineering («Information and Analytical Systems of Chemical Productions»).",
+                        "- M.Sc. in Automation of Technological Processes.",
+                        "- M.Sc. in Development and Security of Information Systems."
+                    ]
+                },
+                {
+                    heading: "5.0 Profile of the New Graduate: The Industry-Ready Innovator",
+                    paragraphs: [
+                        "Graduates acquire a dual specialization alongside core engineering expertise:",
+                        "- Data Analysis: Practical machine learning, neural networks, and fuzzy logic.",
+                        "- Full-Stack Web Development: Frontend for technologists and backend for automation specialists."
+                    ]
+                },
+                {
+                    heading: "6.0 Implementation Framework: Collaboration and Industry Partnership",
+                    paragraphs: [
+                        "The implementation plan combines internal collaboration with strategic external engagement:",
+                        "- Establish a Joint Inter-Faculty Laboratory («Virtual Productions Laboratory»).",
+                        "- Target industrial partners include KyivTeploEnergo and Rivneazot for pilot testing and market validation."
+                    ]
+                },
+                {
+                    heading: "7.0 Future-Proofing: The Role of Artificial Intelligence",
+                    paragraphs: [
+                        "Modern AI and agent systems accelerate software creation. AI is a core component of the curriculum, evolving the VP system into a powerful PhD-level research platform."
+                    ]
+                },
+                {
+                    heading: "8.0 Conclusion and Strategic Recommendation",
+                    paragraphs: [
+                        "The initiative represents a strategic leap forward in engineering education.",
+                        "Strategic Recommendation: Formal approval must be granted for the immediate creation of the inter-faculty «Virtual Productions Laboratory»."
+                    ]
+                }
+            ],
+            pl: [
+                {
+                    heading: "1.0 Wprowadzenie: Odpowiedź na współczesną lukę kompetencyjną",
+                    paragraphs: [
+                        "Współczesna edukacja inżynierska stoi w obliczu kryzysu aktualności wynikającego z przestarzałego modelu izolacji dyscyplinarnej. Specjaliści kształceni są w akademickich silosach.",
+                        "Niniejszy dokument przedstawia inicjatywę «Wirtualne Produkcje» (VP) oraz powiązane programy magisterskie oparte na ujednoliconym ekosystemie oprogramowania."
+                    ]
+                },
+                {
+                    heading: "2.0 Strategiczna konieczność edukacji interdyscyplinarnej",
+                    paragraphs: [
+                        "W krajobrazie Przemysłu 4.0 wartość inżyniera definiuje umiejętność działania ponad granicami dyscyplin. Tradycyjna edukacja w silosach nie odzwierciedla realiów produkcyjnych.",
+                        "Proponowana inicjatywa stawia wspólny projekt w centrum programu nauczania."
+                    ]
+                },
+                {
+                    heading: "3.0 Projekt «Wirtualne Produkcje» (VP): Platforma Pedagogiczna",
+                    paragraphs: [
+                        "Platforma VP symuluje kompletne środowisko produkcyjne i składa się z pięciu bloków:",
+                        "- Modelowanie parametrów jednostki przemysłowej.",
+                        "- Modelowanie systemu sterowania i archiwizacji (SCADA).",
+                        "- Analiza danych i trening modeli (uczenie maszynowe).",
+                        "- Interfejs użytkownika (UI) dla różnych ról.",
+                        "- Interakcja między blokami i bezpieczeństwo."
+                    ]
+                },
+                {
+                    heading: "4.0 Proponowane Programy Magisterskie: Trzy Filary",
+                    paragraphs: [
+                        "Projekt integruje trzy programy magisterskie:",
+                        "- Magisterium z Inżynierii Chemicznej.",
+                        "- Magisterium z Automatyzacji Procesów Technologicznych.",
+                        "- Magisterium z Tworzenia i Bezpieczeństwa Systemów Informacyjnych."
+                    ]
+                },
+                {
+                    heading: "5.0 Profil Nowego Absolwenta: Innowator Gotowy do Pracy",
+                    paragraphs: [
+                        "Absolwenci nabywają podwójną specjalizację:",
+                        "- Analiza danych: Uczenie maszynowe, sieci neuronowe.",
+                        "- Full-Stack Web Development: Frontend dla technologów i backend dla automatyków."
+                    ]
+                },
+                {
+                    heading: "6.0 Ramy Wdrożeniowe i Partnerstwo z Przemysłem",
+                    paragraphs: [
+                        "Plan wdrożenia obejmuje:",
+                        "- Utworzenie Wspólnego Laboratorium Międzywydziałowego.",
+                        "- Partnerstwo z KyivTeploEnergo i Rivneazot w celach walidacji rynkowej."
+                    ]
+                },
+                {
+                    heading: "7.0 Rola Sztucznej Inteligencji i Przyszłość Inicjatywy",
+                    paragraphs: [
+                        "Nowoczesna SI przyspiesza rozwój oprogramowania. System VP ewoluuje również w platformę badań na poziomie doktorskim (PhD)."
+                    ]
+                },
+                {
+                    heading: "8.0 Wnioski i Rekomendacja Strategiczna",
+                    paragraphs: [
+                        "Inicjatywa stanowi strategiczny skok naprzód w edukacji inżynierskiej.",
+                        "Rekomendacja Strategiczna: Należy formalnie zatwierdzić utworzenie Laboratorium Wirtualnych Produkcji."
+                    ]
+                }
+            ]
+        };
+
+        // Translations dictionary for UI elements
+        const translations = {
+            uk: {
+                brandTitle: "Віртуальні Виробництва",
+                brandSub: "KPI / Ініціатива",
+                nav: { about: "Проєкт", programs: "Програми", architecture: "Архітектура 2.0", media: "Медіа", proposal: "Стратегія" },
+                heroBadge: "Міждисциплінарна ініціатива",
+                heroTitle: "Віртуальні Виробництва",
+                heroSubtitle: "Міждисциплінарна інженерна ініціатива",
+                heroDesc: "Руйнуємо традиційні академічні бар'єри. Об'єднуємо технології, автоматизацію та ІТ навколо єдиної цифрової платформи для підготовки інженерів майбутнього.",
+                about: {
+                    title: "Подолання прогалини навичок",
+                    problemTitle: "Проблема: Академічна ізоляція",
+                    problemDesc: "Сучасна інженерна освіта страждає від дисциплінарної ізоляції. Фахівці навчаються окремо, що контрастує з інтегрованим характером сучасної промисловості.",
+                    solutionTitle: "Рішення: Віртуальні виробництва",
+                    solutionDesc: "Спільна цифрова екосистема, що симулює реальні промислові середовища. Студенти різних напрямків змушені співпрацювати, ділитися досвідом та спільно створювати рішення."
+                },
+                programs: {
+                    title: "Інтегровані магістерські програми",
+                    desc: "Проєкт об'єднує студентів трьох ключових напрямків у єдиному робочому середовищі:",
+                    p1: "Хімічні технології та інженерія",
+                    p1Desc: "Оптимізація технологічних параметрів та розробка експлуатаційних моделей.",
+                    p2: "Автоматизація технологічних процесів",
+                    p2Desc: "Розробка алгоритмів управління та архітектури SCADA систем.",
+                    p3: "Розробка та безпека інформаційних систем",
+                    p3Desc: "Аналіз даних, машинне навчання, захист інформації на рівні підприємства."
+                },
+                architecture: {
+                    title: "Технологічна архітектура 2.0",
+                    desc: "Стратегія переходу від швидкого прототипування до системного програмування реального обладнання з активним використанням ШІ.",
+                    l1Title: "Рівень 1: Flutter & Firebase",
+                    l1Desc: "Швидке створення прототипів SCADA систем, віртуальних пристроїв та користувацьких інтерфейсів за допомогою хмарних баз даних.",
+                    l2Title: "Рівень 2: Rust Backend",
+                    l2Desc: "Перехід на Rust (фреймворки типу Actix Web) для забезпечення високої швидкості та надійності серверної частини.",
+                    l3Title: "Рівень 3: Rust для пристроїв",
+                    l3Desc: "Системне програмування на Rust для безшовного переходу від віртуальних моделей до реального промислового обладнання.",
+                    ai: "Інтеграція ШІ: Використання агентних систем для розробки ПЗ та оптимізації процесів."
+                },
+                media: {
+                    title: "Мультимедійні матеріали",
+                    desc: "Ознайомтеся з відеопрезентацією та аудіо-подкастами (DeepDive), згенерованими ШІ (NotebookLM).",
+                    videoTitle: "Відеопрезентація проєкту",
+                    videoDesc: "Перегляньте детальну відеопрезентацію проєкту на YouTube (доступно 20+ мовами, англійська основна, є українська).",
+                    videoBtn: "Дивитися на YouTube",
+                    audioTitle: "DeepDive Подкасти (Аудіо)",
+                    audioDesc: "Прослухайте детальний аналіз проєкту різними мовами від ШІ-ведучих на спеціальній платформі.",
+                    audioBtn: "Слухати на Samply"
+                },
+                proposal: {
+                    title: "Стратегічна пропозиція",
+                    subtitle: "Міждисциплінарна ініціатива «Віртуальні виробництва»",
+                    meta: "Доцент Концевой С.А. | Київський політехнічний інститут (КПІ)"
+                },
+                footer: {
+                    author: "Автор ідеї: доцент Концевой С.А.",
+                    inst: "Київський політехнічний інститут (КПІ)"
+                }
+            },
+            en: {
+                brandTitle: "Virtual Productions",
+                brandSub: "KPI / Initiative",
+                nav: { about: "Project", programs: "Programs", architecture: "Architecture 2.0", media: "Media", proposal: "Strategy" },
+                heroBadge: "Interdisciplinary Initiative",
+                heroTitle: "Virtual Productions",
+                heroSubtitle: "Interdisciplinary Engineering Initiative",
+                heroDesc: "Dismantling traditional academic silos. Uniting technology, automation, and IT around a single digital platform to prepare engineers of the future.",
+                about: {
+                    title: "Addressing the Skills Gap",
+                    problemTitle: "The Problem: Academic Silos",
+                    problemDesc: "Modern engineering education suffers from disciplinary isolation. Specialists are trained separately, contrasting sharply with the integrated nature of modern industry.",
+                    solutionTitle: "The Solution: Virtual Productions",
+                    solutionDesc: "A collaborative digital ecosystem simulating real industrial environments. Students from different backgrounds collaborate, share expertise, and co-create solutions."
+                },
+                programs: {
+                    title: "Integrated Master's Programs",
+                    desc: "The project unites students from three key disciplines in a single working environment:",
+                    p1: "Chemical Technologies & Engineering",
+                    p1Desc: "Optimization of technological parameters and development of operational models.",
+                    p2: "Automation of Technological Processes",
+                    p2Desc: "Development of control algorithms and SCADA system architecture.",
+                    p3: "Development & Security of Info Systems",
+                    p3Desc: "Data analysis, machine learning, and enterprise-level information security."
+                },
+                architecture: {
+                    title: "Technological Architecture 2.0",
+                    desc: "Strategy for transitioning from rapid prototyping to system programming of real equipment, actively utilizing AI.",
+                    l1Title: "Level 1: Flutter & Firebase",
+                    l1Desc: "Rapid prototyping of SCADA systems, virtual devices, and user interfaces using cloud databases.",
+                    l2Title: "Level 2: Rust Backend",
+                    l2Desc: "Transition to Rust (e.g., Actix Web) for high-speed, reliable, and secure server-side operations.",
+                    l3Title: "Level 3: Rust for Devices",
+                    l3Desc: "System programming in Rust for a seamless transition from virtual models to real industrial equipment.",
+                    ai: "AI Integration: Utilizing agent systems for rapid software development and process optimization."
+                },
+                media: {
+                    title: "Multimedia Resources",
+                    desc: "Explore the video presentation and AI-generated DeepDive audio podcasts (NotebookLM).",
+                    videoTitle: "Project Video Presentation",
+                    videoDesc: "Watch the detailed video presentation of the project on YouTube (available in 20+ languages).",
+                    videoBtn: "Watch on YouTube",
+                    audioTitle: "DeepDive Podcasts (Audio)",
+                    audioDesc: "Listen to an in-depth analysis of the project in multiple languages from AI hosts on Samply.",
+                    audioBtn: "Listen on Samply"
+                },
+                proposal: {
+                    title: "Strategic Proposal",
+                    subtitle: "The «Virtual Productions» Interdisciplinary Initiative",
+                    meta: "Assoc. Prof. S.A. Kontsevoy | Kyiv Polytechnic Institute (KPI)"
+                },
+                footer: {
+                    author: "Initiator: Assoc. Prof. S.A. Kontsevoy",
+                    inst: "Kyiv Polytechnic Institute (KPI)"
+                }
+            },
+            pl: {
+                brandTitle: "Wirtualne Produkcje",
+                brandSub: "KPI / Inicjatywa",
+                nav: { about: "Projekt", programs: "Programy", architecture: "Architektura 2.0", media: "Media", proposal: "Strategia" },
+                heroBadge: "Inicjatywa Interdyscyplinarna",
+                heroTitle: "Wirtualne Produkcje",
+                heroSubtitle: "Interdyscyplinarna Inicjatywa Inżynierska",
+                heroDesc: "Burzymy tradycyjne akademickie silosy. Łączymy technologię, automatyzację i IT wokół jednej platformy cyfrowej, by kształcić inżynierów przyszłości.",
+                about: {
+                    title: "Wypełnianie Luki Kompetencyjnej",
+                    problemTitle: "Problem: Akademickie Silosy",
+                    problemDesc: "Współczesna edukacja inżynierska cierpi z powodu izolacji dyscyplinarnej. Specjaliści uczą się oddzielnie, co drastycznie odbiega od zintegrowanego charakteru przemysłu.",
+                    solutionTitle: "Rozwiązanie: Wirtualne Produkcje",
+                    solutionDesc: "Wspólny ekosystem cyfrowy symulujący rzeczywiste środowiska przemysłowe. Studenci różnych kierunków współpracują, dzielą się wiedzą i współtworzą rozwiązania."
+                },
+                programs: {
+                    title: "Zintegrowane Programy Magisterskie",
+                    desc: "Projekt łączy studentów trzech kluczowych kierunków w jednym środowisku pracy:",
+                    p1: "Technologie Chemiczne i Inżynieria",
+                    p1Desc: "Optymalizacja parametrów technologicznych i rozwój modeli operacyjnych.",
+                    p2: "Automatyzacja Procesów Technologicznych",
+                    p2Desc: "Rozwój algorytmów sterowania i architektury systemów SCADA.",
+                    p3: "Rozwój i Bezpieczeństwo Systemów Info.",
+                    p3Desc: "Analiza danych, uczenie maszynowe i bezpieczeństwo informacji na poziomie przedsiębiorstwa."
+                },
+                architecture: {
+                    title: "Architektura Technologiczna 2.0",
+                    desc: "Strategia przejścia od szybkiego prototypowania do programowania systemowego rzeczywistych urządzeń z aktywnym wykorzystaniem AI.",
+                    l1Title: "Poziom 1: Flutter & Firebase",
+                    l1Desc: "Szybkie prototypowanie systemów SCADA, urządzeń wirtualnych i interfejsów użytkownika z użyciem baz w chmurze.",
+                    l2Title: "Poziom 2: Rust Backend",
+                    l2Desc: "Przejście na Rust (np. Actix Web) w celu zapewnienia wysokiej prędkości i niezawodności serwera.",
+                    l3Title: "Poziom 3: Rust dla Urządzeń",
+                    l3Desc: "Programowanie systemowe w Rust dla płynnego przejścia od modeli wirtualnych do rzeczywistego sprzętu przemysłowego.",
+                    ai: "Integracja AI: Wykorzystanie systemów agentowych do rozwoju oprogramowania i optymalizacji."
+                },
+                media: {
+                    title: "Materiały Multimedialne",
+                    desc: "Zapoznaj się z prezentacją wideo i podcastami audio DeepDive wygenerowanymi przez AI (NotebookLM).",
+                    videoTitle: "Prezentacja Wideo Projektu",
+                    videoDesc: "Obejrzyj szczegółową prezentację wideo projektu na YouTube (dostępna w 20+ językach).",
+                    videoBtn: "Oglądaj na YouTube",
+                    audioTitle: "Podcasty DeepDive (Audio)",
+                    audioDesc: "Posłuchaj szczegółowej analizy projektu w wielu językach od gospodarzy AI na platformie Samply.",
+                    audioBtn: "Słuchaj na Samply"
+                },
+                proposal: {
+                    title: "Wniosek Strategiczny",
+                    subtitle: "Interdyscyplinarna Inicjatywa «Wirtualne Produkcje»",
+                    meta: "doc. S.A. Kontsevoy | Kijowski Instytut Politechniczny (KPI)"
+                },
+                footer: {
+                    author: "Inicjator: doc. S.A. Kontsevoy",
+                    inst: "Kijowski Instytut Politechniczny (KPI)"
+                }
+            }
+        };
+
+        let currentLang = 'uk';
+        let currentTab = 'about';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            
+            // Update lang button styles
+            ['uk', 'en', 'pl'].forEach(l => {
+                const btn = document.getElementById(`lang-${l}`);
+                if (l === lang) {
+                    btn.className = "px-2.5 py-1 text-xs rounded font-bold bg-blue-600 text-white transition-all shadow-sm";
+                } else {
+                    btn.className = "px-2.5 py-1 text-xs rounded font-medium text-slate-300 hover:bg-slate-700 transition-all";
+                }
+            });
+
+            const t = translations[lang];
+
+            // Header & Hero
+            document.getElementById('nav-brand-title').innerText = t.brandTitle;
+            document.getElementById('nav-brand-sub').innerText = t.brandSub;
+            document.getElementById('hero-badge').innerText = t.heroBadge;
+            document.getElementById('hero-title').innerText = t.heroTitle;
+            document.getElementById('hero-subtitle').innerText = t.heroSubtitle;
+            document.getElementById('hero-desc').innerText = t.heroDesc;
+
+            // Nav buttons
+            const navButtons = document.querySelectorAll('#nav-tabs button');
+            const keys = ['about', 'programs', 'architecture', 'media', 'proposal'];
+            navButtons.forEach((btn, idx) => {
+                btn.innerText = t.nav[keys[idx]];
+            });
+
+            // About Tab
+            document.getElementById('about-main-title').innerText = t.about.title;
+            document.getElementById('about-prob-title').innerText = t.about.problemTitle;
+            document.getElementById('about-prob-desc').innerText = t.about.problemDesc;
+            document.getElementById('about-sol-title').innerText = t.about.solutionTitle;
+            document.getElementById('about-sol-desc').innerText = t.about.solutionDesc;
+
+            // Programs Tab
+            document.getElementById('prog-main-title').innerText = t.programs.title;
+            document.getElementById('prog-main-desc').innerText = t.programs.desc;
+            document.getElementById('prog-p1-title').innerText = t.programs.p1;
+            document.getElementById('prog-p1-desc').innerText = t.programs.p1Desc;
+            document.getElementById('prog-p2-title').innerText = t.programs.p2;
+            document.getElementById('prog-p2-desc').innerText = t.programs.p2Desc;
+            document.getElementById('prog-p3-title').innerText = t.programs.p3;
+            document.getElementById('prog-p3-desc').innerText = t.programs.p3Desc;
+
+            // Architecture Tab
+            document.getElementById('arch-main-title').innerText = t.architecture.title;
+            document.getElementById('arch-main-desc').innerText = t.architecture.desc;
+            document.getElementById('arch-ai-text').innerText = t.architecture.ai;
+            document.getElementById('arch-l1-title').innerText = t.architecture.l1Title;
+            document.getElementById('arch-l1-desc').innerText = t.architecture.l1Desc;
+            document.getElementById('arch-l2-title').innerText = t.architecture.l2Title;
+            document.getElementById('arch-l2-desc').innerText = t.architecture.l2Desc;
+            document.getElementById('arch-l3-title').innerText = t.architecture.l3Title;
+            document.getElementById('arch-l3-desc').innerText = t.architecture.l3Desc;
+
+            // Media Tab
+            document.getElementById('media-main-title').innerText = t.media.title;
+            document.getElementById('media-main-desc').innerText = t.media.desc;
+            document.getElementById('media-video-title').innerText = t.media.videoTitle;
+            document.getElementById('media-video-desc').innerText = t.media.videoDesc;
+            document.getElementById('media-video-btn').innerText = t.media.videoBtn;
+            document.getElementById('media-audio-title').innerText = t.media.audioTitle;
+            document.getElementById('media-audio-desc').innerText = t.media.audioDesc;
+            document.getElementById('media-audio-btn').innerText = t.media.audioBtn;
+
+            // Proposal Tab
+            document.getElementById('prop-main-title').innerText = t.proposal.title;
+            document.getElementById('prop-subtitle').innerText = t.proposal.subtitle;
+            document.getElementById('prop-meta').innerText = t.proposal.meta;
+
+            // Footer
+            document.getElementById('footer-author').innerText = t.footer.author;
+            document.getElementById('footer-inst').innerText = t.footer.inst;
+
+            // Render proposal sections
+            renderProposalSections(lang);
+        }
+
+        function switchTab(tabId) {
+            currentTab = tabId;
+            
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+
+            // Show selected tab
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // Update nav buttons highlight
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.getAttribute('data-tab') === tabId) {
+                    btn.className = "nav-btn px-4 py-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors bg-blue-600 text-white shadow-sm";
+                } else {
+                    btn.className = "nav-btn px-4 py-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800";
+                }
+            });
+
+            window.scrollTo({ top: 300, behavior: 'smooth' });
+        }
+
+        function renderProposalSections(lang) {
+            const container = document.getElementById('proposal-sections-container');
+            const data = proposalData[lang];
+            
+            let html = '';
+            data.forEach(sec => {
+                html += `
+                    <div class="space-y-4">
+                        <h5 class="text-xl font-bold text-slate-800 flex items-start gap-3">
+                            <span class="text-blue-600 bg-blue-50 px-2 py-1 rounded-md text-sm font-mono shrink-0 border border-blue-100">${sec.heading.split(' ')[0]}</span>
+                            <span class="mt-0.5">${sec.heading.substring(sec.heading.indexOf(' ') + 1)}</span>
+                        </h5>
+                        <div class="space-y-3 text-slate-600 leading-relaxed text-justify md:pl-12">
+                `;
+                sec.paragraphs.forEach(p => {
+                    if (p.startsWith('-')) {
+                        html += `<p class="pl-5 relative before:content-[''] before:w-1.5 before:h-1.5 before:bg-blue-500 before:absolute before:left-0 before:top-2.5 before:rounded-full">${p.substring(1).trim()}</p>`;
+                    } else {
+                        html += `<p>${p}</p>`;
+                    }
+                });
+                html += `</div></div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        // Initialize Lucide icons and default language on window load
+        window.onload = function() {
+            lucide.createIcons();
+            setLanguage('uk');
+        };
+    </script>
+</body>
+</html>
