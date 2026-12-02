@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — AI-VP-Chem</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="top-ribbon">
+    <div class="container top-ribbon-inner">
+      <div class="ribbon-links">
+        <a class="ribbon-link" href="https://serkon157.github.io/Active4th/" target="_blank" rel="noopener noreferrer">
+          <span class="ribbon-dot" aria-hidden="true"></span>
+          <span>Active4th</span> ↗
+        </a>
+        <span class="ribbon-sep" aria-hidden="true">|</span>
+        <a class="ribbon-link" href="index.html">AI-VP-Chem / Virtual Productions</a>
+      </div>
+      <span class="ribbon-badge">Erasmus+ KA220-HED • Markdown Docs</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/favicon.svg" alt="AI-VP-Chem logo" width="38" height="38" />
+        <div class="brand-text">
+          <span class="brand-title">AI-VP-Chem</span>
+          <span class="brand-sub">Documentation Viewer</span>
+        </div>
+      </a>
+
+      <div class="header-controls">
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn" data-lang="uk" aria-pressed="false">UA</button>
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="pl" aria-pressed="false">PL</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-reader-wrap">
+    <div class="container">
+      <div class="doc-reader-toolbar">
+        <a class="btn btn-outline" id="doc-back-link" href="index.html">← Back to Main Page</a>
+        <a class="btn btn-primary" id="doc-raw-link" href="docs/vp-dwsim-en.md" target="_blank" rel="noopener noreferrer">View Raw .md File</a>
+      </div>
+      <article class="doc-paper" id="doc-paper"></article>
+    </div>
+  </main>
+
+  <script src="js/locales.js"></script>
+  <script src="js/docs-fallback.js"></script>
+  <script src="js/doc-reader.js"></script>
+</body>
+</html>
