@@ -13,10 +13,31 @@ window.VP_LOCALES = {
     },
     nav: {
       overview: "Огляд",
+      invitation: "Запрошення",
       architecture: "Архітектура",
       programme: "Освіта",
       resources: "Матеріали",
       contacts: "Контакти"
+    },
+    invitation: {
+      kicker: "Офіційне запрошення до співпраці • Erasmus+ KA220-HED",
+      title: "Запрошення до міжнародного проєктного консорціуму (Erasmus+ KA220-HED «Віртуальні виробництва» / AI-ChemEDU)",
+      copyBtn: "Копіювати текст запрошення",
+      copiedBtn: "Текст скопійовано!",
+      footNote: "Координатор ініціативи: КПІ ім. Ігоря Сікорського • kontsevoi.serhii@edu.kpi.ua • @serkon157 (Telegram)",
+      cta: "Відгукнутися / Приєднатися",
+      points: [
+        "Сучасна вища інженерна освіта стикається з критичним викликом ізоляції хімічних технологій, автоматизації та ІТ у вузьких академічних «силосах».",
+        "Запрошуємо вашу установу приєднатися до міжнародної стратегічної ініціативи «Віртуальні виробництва» (Virtual Productions), покликаної подолати цей розрив через спільну цифрову екосистему.",
+        "Платформа спирається на п’ятиблокову функціональну архітектуру, яка моделює фізико-хімічні параметри агрегатів, емулює автоматизовані системи SCADA, застосовує алгоритми машинного навчання для оптимізації параметрів технологічних процесів та засобів автоматизації, надає рольові веб-панелі та забезпечує кібербезпеку.",
+        "Завдяки хмарній веб-архітектурі студенти отримують можливість підключатися з будь-якого куточка світу та працювати в розподілених міжнародних командах у режимі реального часу. Прототип моделювання процесів та їх автоматизації (цифровий двійник) базується на платформі DWSIM. Проте для моделювання взаємодії студентів (спеціалістів) та оркестрації різних цифрових модулів використовується Open Source рішення на базі BPMN (YAWL) з підтримкою ШІ-агентів.",
+        "Розробка необхідного програмного забезпечення зі застосуванням ШІ передбачає використання надійних базових платформ (типу DWSIM, Flowable та/або YAWL), що не виключає розробки ПЗ з нуля із застосуванням методології SDD (OpenSpec або BMad Method). Але і в цьому випадку (Web SCADA, наприклад) буде застосовано backend-фреймворк (наприклад, Actix Web / Rust).",
+        "Наша програма об’єднує три магістерські напрями — з хімічної інженерії, автоматизації технологічних процесів та безпеки інформаційних систем. Базова програма в рамках KA220-HED передбачає однакову програму підготовки для всіх трьох напрямів у перший рік навчання (50% обов’язкових дисциплін), але завдяки дисциплінам вільного вибору забезпечується спеціалізація вже на першому році навчання. На другому році навчання реалізується підготовка за одним із трьох напрямів.",
+        "Проєкт пропонує чітку концепцію 4-семестрової програми подвійних дипломів обсягом 120 ECTS (60 для KA220-HED) із прозорою мобільністю студентів та спільним науковим керівництвом магістерськими дисертаціями.",
+        "Навчальний процес побудовано за принципом формування «Т-подібних» фахівців (T-shaped professionals), у яких фундаментальні інженерні знання поєднуються з подвійною спеціалізацією у сфері Data Science, веб-розробки або кіберзахисту.",
+        "Інфраструктурним осередком ініціативи виступає постійно діюча Міжфакультетська лабораторія віртуальних виробництв, яка поєднує практичне навчання з докторськими дослідженнями в рамках одного університету або з університетами-партнерами (на основі двосторонніх договорів).",
+        "Співпраця з провідними промисловими підприємствами в Україні, такими як «КиївТеплоЕнерго» та «Рівнеазот», гарантує роботу з реальними виробничими даними та високу затребуваність випускників на ринку Індустрії 4.0 (5.0)."
+      ]
     },
     hero: {
       eyebrow: "Запрошення до міжнародного проєктного консорціуму • Erasmus+ KA220-HED",
@@ -226,10 +247,31 @@ window.VP_LOCALES = {
     },
     nav: {
       overview: "Overview",
+      invitation: "Invitation",
       architecture: "Architecture",
       programme: "Programme",
       resources: "Resources",
       contacts: "Contacts"
+    },
+    invitation: {
+      kicker: "Official Call for Partners • Erasmus+ KA220-HED",
+      title: "Invitation to the International Project Consortium (Erasmus+ KA220-HED “Virtual Productions” / AI-ChemEDU)",
+      copyBtn: "Copy Invitation Text",
+      copiedBtn: "Copied!",
+      footNote: "Coordinator: Igor Sikorsky Kyiv Polytechnic Institute (KPI) • kontsevoi.serhii@edu.kpi.ua • @serkon157 (Telegram)",
+      cta: "Respond / Join Consortium",
+      points: [
+        "Modern higher engineering education faces the critical challenge of chemical technology, automation, and IT being isolated in narrow academic “silos”.",
+        "We invite your institution to join the international strategic initiative “Virtual Productions”, designed to bridge this gap through a shared digital ecosystem.",
+        "The platform is built on a five-block functional architecture that models the physicochemical parameters of process units, emulates SCADA automated control systems, applies machine learning algorithms to optimise the parameters of technological processes and automation equipment, provides role-based web dashboards, and ensures cybersecurity.",
+        "Thanks to the cloud-based web architecture, students can connect from anywhere in the world and work in distributed international teams in real time. The prototype for process modelling and automation (digital twin) is based on the DWSIM platform. However, an open-source solution based on BPMN (YAWL) with AI agent support is used to model the interaction of students (specialists) and to orchestrate the various digital modules.",
+        "AI-assisted development of the required software involves the use of reliable base platforms (such as DWSIM, Flowable and/or YAWL). This does not rule out developing software from scratch using the SDD methodology (OpenSpec or the BMad Method). Even in that case, however (Web SCADA, for example), a backend framework (for example, Actix Web / Rust) will be used as the foundation.",
+        "Our programme brings together three master’s tracks: chemical engineering, process automation and information systems security. The core programme under KA220-HED provides an identical curriculum for all three tracks in the first year of study (50% compulsory courses), while elective courses make it possible to specialise already in the first year. In the second year, students follow one of the three tracks.",
+        "The project proposes a clear concept for a 4-semester double-degree programme of 120 ECTS (60 for KA220-HED) with transparent student mobility and joint supervision of master’s theses.",
+        "The learning process is designed around the principle of developing “T-shaped” professionals, in which fundamental engineering knowledge is combined with a dual specialisation in Data Science, web development, or cyber defence.",
+        "The infrastructural core of the initiative is the permanent Interfaculty Virtual Productions Laboratory, which combines practical training with doctoral research within a single university or with partner universities (based on bilateral agreements).",
+        "Cooperation with leading industrial enterprises in Ukraine, such as “KyivTeploEnergo” and “Rivneazot”, guarantees work with real production data and high demand for graduates in the Industry 4.0 (5.0) job market."
+      ]
     },
     hero: {
       eyebrow: "Invitation to the International Project Consortium • Erasmus+ KA220-HED",
@@ -439,10 +481,31 @@ window.VP_LOCALES = {
     },
     nav: {
       overview: "Przegląd",
+      invitation: "Zaproszenie",
       architecture: "Architektura",
       programme: "Program",
       resources: "Materiały",
       contacts: "Kontakt"
+    },
+    invitation: {
+      kicker: "Oficjalne zaproszenie do współpracy • Erasmus+ KA220-HED",
+      title: "Zaproszenie do międzynarodowego konsorcjum projektowego (Erasmus+ KA220-HED „Wirtualne Produkcje” / AI-ChemEDU)",
+      copyBtn: "Kopiuj treść zaproszenia",
+      copiedBtn: "Skopiowano!",
+      footNote: "Koordynator: Politechnika Kijowska im. Igora Sikorskiego (KPI) • kontsevoi.serhii@edu.kpi.ua • @serkon157 (Telegram)",
+      cta: "Odpowiedz / Dołącz do konsorcjum",
+      points: [
+        "Współczesne wyższe kształcenie inżynierskie staje przed krytycznym wyzwaniem izolacji technologii chemicznych, automatyki i IT w wąskich akademickich „silosach”.",
+        "Zapraszamy Waszą instytucję do przyłączenia się do międzynarodowej inicjatywy strategicznej „Wirtualne Produkcje” (Virtual Productions), której celem jest przezwyciężenie tej luki poprzez wspólny ekosystem cyfrowy.",
+        "Platforma opiera się na pięcioblokowej architekturze funkcjonalnej, która modeluje parametry fizykochemiczne aparatów, emuluje zautomatyzowane systemy SCADA, wykorzystuje algorytmy uczenia maszynowego do optymalizacji parametrów procesów technologicznych i środków automatyzacji, udostępnia panele internetowe oparte na rolach oraz zapewnia cyberbezpieczeństwo.",
+        "Dzięki chmurowej architekturze webowej studenci mogą łączyć się z dowolnego miejsca na świecie i pracować w rozproszonych zespołach międzynarodowych w czasie rzeczywistym. Prototyp modelowania procesów i ich automatyzacji (cyfrowy bliźniak) opiera się na platformie DWSIM. Natomiast do modelowania interakcji studentów (specjalistów) oraz orkiestracji różnych modułów cyfrowych wykorzystywane jest rozwiązanie open source oparte na BPMN (YAWL) ze wsparciem agentów AI.",
+        "Opracowanie niezbędnego oprogramowania z wykorzystaniem sztucznej inteligencji zakłada użycie niezawodnych platform bazowych (takich jak DWSIM, Flowable i/lub YAWL). Nie wyklucza to tworzenia oprogramowania od podstaw z zastosowaniem metodyki SDD (OpenSpec lub BMad Method). Jednak również w takim przypadku (na przykład w przypadku Web SCADA) jako fundament zostanie zastosowany framework backendowy (np. Actix Web / Rust).",
+        "Nasz program łączy trzy kierunki magisterskie: inżynierię chemiczną, automatyzację procesów technologicznych oraz bezpieczeństwo systemów informacyjnych. Program bazowy w ramach KA220-HED przewiduje jednakowy program kształcenia dla wszystkich trzech kierunków w pierwszym roku studiów (50% przedmiotów obowiązkowych), a dzięki przedmiotom do wyboru specjalizacja jest możliwa już na pierwszym roku. W drugim roku kształcenie prowadzone jest w ramach jednego z trzech kierunków.",
+        "Projekt proponuje jasną koncepcję 4-semestralnego programu podwójnych dyplomów o wymiarze 120 ECTS (60 dla KA220-HED) z przejrzystą mobilnością studentów oraz wspólnym promotorstwem prac magisterskich.",
+        "Proces kształcenia opracowano w oparciu o zasadę kształtowania specjalistów „w kształcie litery T”, u których podstawowa wiedza inżynierska łączy się z podwójną specjalizacją w obszarze Data Science, programowania webowego lub cyberobrony.",
+        "Infrastrukturalnym ośrodkiem inicjatywy jest stale działające Międzywydziałowe Laboratorium Wirtualnych Produkcji, które łączy praktyczne kształcenie z badaniami doktoranckimi w ramach jednej uczelni lub z uczelniami partnerskimi (na podstawie umów dwustronnych).",
+        "Współpraca z wiodącymi przedsiębiorstwami przemysłowymi na Ukrainie, takimi jak „KyivTeploEnergo” i „Rivneazot”, gwarantuje pracę z rzeczywistymi danymi produkcyjnymi oraz duże zapotrzebowanie na absolwentów na rynku Przemysłu 4.0 (5.0)."
+      ]
     },
     hero: {
       eyebrow: "Zaproszenie do międzynarodowego konsorcjum projektowego • Erasmus+ KA220-HED",

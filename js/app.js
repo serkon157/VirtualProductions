@@ -56,6 +56,7 @@
     setText("[data-i18n='brand.sub']", t.brand.sub);
 
     setText("[data-i18n='nav.overview']", t.nav.overview);
+    setText("[data-i18n='nav.invitation']", t.nav.invitation);
     setText("[data-i18n='nav.architecture']", t.nav.architecture);
     setText("[data-i18n='nav.programme']", t.nav.programme);
     setText("[data-i18n='nav.resources']", t.nav.resources);
@@ -90,6 +91,33 @@
             <div class="metric-value">${escapeHtml(m.value)}</div>
             <div class="metric-label">${escapeHtml(m.label)}</div>
           </div>`
+        )
+        .join("");
+    }
+
+    // Official Consortium Invitation (10 points)
+    setText("[data-i18n='invitation.kicker']", t.invitation.kicker);
+    setText("[data-i18n='invitation.title']", t.invitation.title);
+    setText("[data-i18n='invitation.footNote']", t.invitation.footNote);
+    setText("[data-i18n='invitation.cta']", t.invitation.cta);
+
+    const copyInvBtn = document.getElementById("copy-invitation-btn");
+    if (copyInvBtn) {
+      copyInvBtn.textContent = t.invitation.copyBtn;
+      copyInvBtn.dataset.copyLabel = t.invitation.copyBtn;
+      copyInvBtn.dataset.copiedLabel = t.invitation.copiedBtn;
+      copyInvBtn.dataset.lang = lang;
+    }
+
+    const invListEl = document.getElementById("invitation-list");
+    if (invListEl) {
+      invListEl.innerHTML = t.invitation.points
+        .map(
+          (point, idx) => `
+          <li class="invitation-item">
+            <span class="invitation-num">${String(idx + 1).padStart(2, "0")}</span>
+            <p>${escapeHtml(point)}</p>
+          </li>`
         )
         .join("");
     }
@@ -332,6 +360,30 @@
           navLinks.classList.remove("open");
           menuBtn.setAttribute("aria-expanded", "false");
         });
+      });
+    }
+
+    // Copy invitation text
+    const copyInvBtn = document.getElementById("copy-invitation-btn");
+    if (copyInvBtn) {
+      copyInvBtn.addEventListener("click", async function () {
+        const currentLang = copyInvBtn.dataset.lang || "en";
+        const t = window.VP_LOCALES[currentLang] || window.VP_LOCALES.en;
+        const fullText = [
+          t.invitation.title,
+          "",
+          ...t.invitation.points.map((p, i) => `${i + 1}. ${p}`),
+          "",
+          t.invitation.footNote
+        ].join("\n");
+
+        try {
+          await navigator.clipboard.writeText(fullText);
+          copyInvBtn.textContent = copyInvBtn.dataset.copiedLabel || "Copied!";
+          setTimeout(() => {
+            copyInvBtn.textContent = copyInvBtn.dataset.copyLabel || "Copy Invitation Text";
+          }, 1800);
+        } catch (_) {}
       });
     }
 

@@ -509,6 +509,93 @@ a:hover {
 }
 
 /* ==========================================================================
+   Official Consortium Invitation Letter
+   ========================================================================== */
+
+.invitation-paper {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-top: 5px solid var(--eu-blue);
+  border-radius: var(--radius-lg);
+  padding: 34px 36px;
+  box-shadow: var(--shadow-md);
+}
+
+.invitation-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.invitation-title {
+  margin: 0;
+  font-size: clamp(1.32rem, 2.2vw, 1.72rem);
+  font-weight: 800;
+  color: var(--kpi-navy);
+  line-height: 1.25;
+  max-width: 780px;
+}
+
+.invitation-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.invitation-item {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 14px 16px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.invitation-num {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--kpi-blue);
+  border-radius: 8px;
+  width: 36px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.invitation-item p {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 0.97rem;
+  line-height: 1.65;
+}
+
+.invitation-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
    5-Block Architecture & Tech Stack
    ========================================================================== */
 
@@ -1190,6 +1277,15 @@ a:hover {
 
   .contact-box {
     padding: 24px 20px;
+  }
+
+  .invitation-paper {
+    padding: 22px 18px;
+  }
+
+  .invitation-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 }
 
